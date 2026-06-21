@@ -372,6 +372,7 @@ def main():
                 check_pending()
                 if n>=20 and check_signal():
                     now_ts=state['t'][-1]
+                    # 同一根1分钟K线只出一轮信号（相邻分钟可以各出一轮）
                     dup=False
                     for p in state['pending']:
                         p_ts=p.get('entry_ts',0)
